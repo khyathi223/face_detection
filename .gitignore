@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Uploads & Outputs (generated at runtime)
+backend/uploads/
+backend/outputs/
+backend/data/embeddings.json
+
+# AI Model weights (large files)
+backend/models/*.pt
+backend/*.pt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

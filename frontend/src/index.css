@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 dark:bg-dark-950 text-gray-900 dark:text-gray-100 font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  * {
+    @apply border-gray-200 dark:border-dark-700;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-semibold 
+           transition-all duration-200 shadow-lg shadow-primary-600/25 hover:shadow-primary-600/40
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-gray-100 hover:bg-gray-200 dark:bg-dark-700 dark:hover:bg-dark-600 
+           text-gray-700 dark:text-gray-300 rounded-xl font-semibold transition-all duration-200
+           active:scale-[0.98];
+  }
+
+  .card {
+    @apply bg-white dark:bg-dark-800 rounded-2xl shadow-sm border border-gray-100 
+           dark:border-dark-700 transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-lg hover:shadow-primary-500/5 hover:-translate-y-0.5;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-gray-50 dark:bg-dark-700 border border-gray-200 
+           dark:border-dark-600 rounded-xl text-gray-900 dark:text-gray-100 
+           placeholder-gray-400 dark:placeholder-gray-500 
+           focus:ring-2 focus:ring-primary-500 focus:border-transparent 
+           outline-none transition-all duration-200;
+  }
+
+  .upload-zone {
+    @apply relative border-2 border-dashed border-gray-300 dark:border-dark-600 
+           rounded-2xl p-8 text-center cursor-pointer 
+           hover:border-primary-400 hover:bg-primary-50/50 dark:hover:bg-primary-900/10
+           transition-all duration-300;
+  }
+
+  .upload-zone-active {
+    @apply border-primary-500 bg-primary-50 dark:bg-primary-900/20 scale-[1.02];
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  }
+
+  .page-title {
+    @apply text-3xl font-bold text-gray-900 dark:text-white;
+  }
+
+  .page-subtitle {
+    @apply text-gray-500 dark:text-gray-400 mt-2;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-accent-500;
+  }
+
+  .glass {
+    @apply bg-white/80 dark:bg-dark-800/80 backdrop-blur-xl;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-dark-600 rounded-full;
+  }
+}
+
+/* Custom animation for loading spinner */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 2s linear infinite;
+}
